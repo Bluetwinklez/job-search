@@ -100,14 +100,19 @@ with tab_profile:
         if st.button("Kaydet", type="primary"):
             try:
                 data = json.loads(profile_text)
-                Profile.model_validate(data)
+                saved_profile = Profile.model_validate(data)
             except json.JSONDecodeError as e:
                 st.error(f"Geçersiz JSON: {e}")
             except ValidationError as e:
                 st.error(f"Profil şeması hatalı:\n{e}")
             else:
+                previous_profile = try_load_profile()
                 PROFILE_PATH.parent.mkdir(parents=True, exist_ok=True)
                 PROFILE_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+                if saved_profile != previous_profile:
+                    # Old PDF bytes no longer match the profile shown and named in the UI.
+                    for key in ("cv_pdf_bytes", "tailored_cv_pdf_bytes", "tailored_missing_keywords"):
+                        st.session_state.pop(key, None)
                 st.success(f"Kaydedildi: {PROFILE_PATH}")
 
 # --------------------------------------------------------------- CV Oluştur -
