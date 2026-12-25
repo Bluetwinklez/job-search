@@ -28,7 +28,7 @@ from pathlib import Path
 import pandas as pd
 from jobspy import scrape_jobs
 
-from app.matching import contains_keyword, split_keywords
+from app.matching import contains_keyword, fold, split_keywords
 from app.models import Profile
 
 ALL_SITES = [
@@ -93,7 +93,7 @@ def _profile_keywords(profile: Profile) -> set[str]:
         item = item.strip()
         if not item:
             continue
-        keywords.add(item.lower())
+        keywords.add(fold(item))
         keywords.update(split_keywords(item))
     return keywords
 
