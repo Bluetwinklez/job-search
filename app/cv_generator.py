@@ -44,7 +44,7 @@ class CVDocument(FPDF):
         self.set_xy(self.l_margin + 2, band_y)
         self.set_font(FONT_FAMILY, "B", 10.5)
         self.set_text_color(*ACCENT_COLOR)
-        self.cell(0, band_h, title.upper(), new_x="LMARGIN", new_y="NEXT")
+        self.cell(0, band_h, title.replace("i", "İ").upper(), new_x="LMARGIN", new_y="NEXT")
         self.set_y(band_y + band_h + 3)
         self.set_text_color(*TEXT_COLOR)
 

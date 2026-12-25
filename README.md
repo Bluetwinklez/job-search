@@ -26,7 +26,7 @@ Edit `data/profile.json` with your own information. Open http://localhost:8501. 
 | `app.tracker` | Manage application statuses and notes | None |
 | `app.cover_letter` | Create an editable cover-letter draft in text/PDF | None |
 | `app.cv_tailor` | Reorder and tailor an existing profile for a job | `ANTHROPIC_API_KEY` |
-| `app.cv_rewrite` | Rewrite an existing text/PDF résumé into the profile schema | `ANTHROPIC_API_KEY` |
+| `app.cv_rewrite` | Rewrite an existing plain-text résumé into the profile schema (the Streamlit page also accepts PDF) | `ANTHROPIC_API_KEY` |
 
 ```bash
 python -m app.cv_generator --profile data/profile.json --output cv.pdf
